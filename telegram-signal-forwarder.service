@@ -1,0 +1,16 @@
+[Unit]
+Description=Telegram Signal Forwarder
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/root/.openclaw/workspace/telegram-signal-forwarder
+ExecStart=/bin/bash -lc 'set -a && source /root/.openclaw/workspace/telegram-signal-forwarder/.env && set +a && exec /root/.openclaw/workspace/telegram-signal-forwarder/venv/bin/python /root/.openclaw/workspace/telegram-signal-forwarder/forward_signals.py'
+Restart=always
+RestartSec=5
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target
